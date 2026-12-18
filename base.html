@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaskFlow | Project Manager</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><nav class="nav"><a class="brand" href="{{ url_for('index') }}">✦ TaskFlow</a>
+{% if session.get('user_id') %}<div class="navlinks"><a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('notifications') }}">Notifications <span id="notice-count"></span></a><span class="welcome">Hi, {{ session.get('username') }}</span><a href="{{ url_for('logout') }}">Logout</a></div>{% else %}<div class="navlinks"><a href="{{ url_for('login') }}">Login</a><a href="{{ url_for('register') }}">Register</a></div>{% endif %}</nav>
+<main class="container">{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>TaskFlow · Simple team project management</footer>
+{% if session.get('user_id') %}<script>
+async function updateNotice(){try{const r=await fetch('/api/notifications/count');const d=await r.json();document.getElementById('notice-count').textContent=d.count?`(${d.count})`:'';}catch(e){}}
+updateNotice();setInterval(updateNotice,5000);
+</script>{% endif %}</body></html>
